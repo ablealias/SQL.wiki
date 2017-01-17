@@ -28,7 +28,7 @@ In First Normal Form, any row must not have a column in which more than one valu
 <tr><td>Stuart</td><td>17</td><td>Maths</td></tr>
 </table>
 
-### Second Normal Form
+### Second Normal Form (2NF)
 Before we learn about the second normal form, we need to understand the following −
 
 **_Prime attribute_** − An attribute, which is a part of the prime-key, is known as a prime attribute.
@@ -52,4 +52,23 @@ Subject Table
 <th>Subject_Id</th><th>subject</th>
 <tr><td>1</td><td>Biology</td></tr>
 <tr><td>2</td><td>Maths</td></tr>
+</table>
+
+### Third Normal Form (3NF)
+Third Normal form applies that every non-prime attribute of table must be dependent on primary key, or we can say that, there **_should not be the case that a non-prime attribute is determined by another non-prime attribute_**. So this transitive functional dependency should be removed from the table and also the table must be in Second Normal form. For example, consider a table with following fields.
+
+**Student_Detail Table :**
+<table>
+<th>Student_id</th><th>Student_name</th><th>DOB</th><th>Street</th><th>City</th><th>State</th><th>Zip</th>
+</table>
+In this table _Student_id_ is Primary key, but _street, city and state depends upon Zip_. The dependency between zip and other fields is called **_transitive dependency_**. Hence to apply 3NF, we need to move the street, city and state to new table, with Zip as primary key.
+
+**New Student_Detail Table :**
+<table>
+<th>Student_id</th><th>Student_name</th><th>DOB</th><th>Zip</th>
+</table>
+
+**Address Table :**
+<table>
+<th>Zip</th><th>Street</th><th>City</th><th>State</th>
 </table>
