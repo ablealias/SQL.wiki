@@ -34,3 +34,22 @@ Before we learn about the second normal form, we need to understand the followin
 **_Prime attribute_** − An attribute, which is a part of the prime-key, is known as a prime attribute.
 
 **_Non-prime attribute_** − An attribute, which is not a part of the prime-key, is said to be a non-prime attribute.
+
+If we follow second normal form, **_then every non-prime attribute should be fully functionally dependent on prime key attribute_**. 
+As we see the example, to implement Second Normal Form we have to split the table as two because the non-prime field _Subject_ not functionally dependent with _Student_Name_ primary key.
+
+Student Table
+<table>
+<th>Student</th><th>Age</th><th>Subject_Id</th>
+<tr><td>Adam</td><td>15</td><td>1</td></tr>
+<tr><td>Adam</td><td>15</td><td>2</td></tr>
+<tr><td>Alex</td><td>14</td><td>2</td></tr>
+<tr><td>Stuart</td><td>17</td><td>2</td></tr>
+</table>
+
+Subject Table
+<table>
+<th>Subject_Id</th><th>subject</th>
+<tr><td>1</td><td>Biology</td></tr>
+<tr><td>2</td><td>Maths</td></tr>
+</table>
